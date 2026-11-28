@@ -1,0 +1,1 @@
+Copied 20 Nov 2026 from /workspace/money-tools/converter (parsers.js + pdf.js). Same engine as the private statement converter. Keep in sync when the converter parser changes. Do not edit money-tools from this tree.

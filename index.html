@@ -59,16 +59,39 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preload" href="fonts/Inter.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("intro-playing");</script>
 </head>
 <body>
 <div id="app">
+  <canvas id="agreed-wave" class="agreed-wave" aria-hidden="true"></canvas>
   <main id="view"></main>
   <nav class="tabbar"></nav>
   <div class="scrim"></div>
   <div class="sheet" role="dialog" aria-modal="true"></div>
   <div class="toast"></div>
+  <div class="ptr" aria-live="polite" aria-atomic="true" hidden><i></i><span>Checking this device…</span></div>
 </div>
+<div id="agreed-intro" class="agreed-intro" role="dialog" aria-label="Agreed">
+  <div class="agreed-intro-halo"></div>
+  <div class="agreed-intro-mark">
+    <span class="agreed-intro-word" aria-label="Agreed"><span class="l">A</span><span class="l">g</span><span class="l">r</span><span class="l">e</span><span class="l">e</span><span class="l">d</span></span>
+    <span class="agreed-intro-shine" aria-hidden="true">Agreed</span>
+  </div>
+  <div class="agreed-intro-line" aria-hidden="true"></div>
+  <div class="agreed-intro-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="agreed-intro-hint">Tap to skip</p>
+</div>
+<script>
+/* Unblock the app if the intro script never runs. */
+setTimeout(function(){
+  var el=document.getElementById("agreed-intro");
+  if(el && !el.classList.contains("is-done")){ el.classList.add("is-done"); el.setAttribute("aria-hidden","true"); }
+  try{ document.documentElement.classList.remove("intro-playing"); }catch(e){}
+}, 4000);
+</script>
 <script src="origin-guard.js"></script>
+<script src="orbs-bg.js"></script>
+<script src="ambiance.js"></script>
 <script src="data.js"></script>
 <script src="catalog.js"></script>
 <script src="finder.js"></script>
@@ -84,7 +107,6 @@
 <script src="hike-mail.js"></script>
 <script src="cancel-track.js"></script>
 <script src="bank-limits.js"></script>
-<script src="partners.js"></script>
 <script src="photo-scan.js"></script>
 <script src="groups.js"></script>
 <script src="ious.js"></script>
